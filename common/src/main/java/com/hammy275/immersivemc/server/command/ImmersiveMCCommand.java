@@ -1,4 +1,4 @@
-package com.hammy275.immersivemc.server.command;
+    package com.hammy275.immersivemc.server.command;
 
 import com.hammy275.immersivemc.ImmersiveMC;
 import com.hammy275.immersivemc.common.network.packet.ConfigSyncPacket;
@@ -11,6 +11,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionLevel;
 
 public class ImmersiveMCCommand {
@@ -18,7 +19,7 @@ public class ImmersiveMCCommand {
     public static void createCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("immersivemc")
-                        .requires(source -> source.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)))
+                        .requires(Commands.hasPermission(new PermissionCheck.Require(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS))))
                         .then(
                                 Commands.literal("enable")
                                         .then(

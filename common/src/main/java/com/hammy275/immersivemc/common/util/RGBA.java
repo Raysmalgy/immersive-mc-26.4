@@ -18,7 +18,7 @@ public class RGBA extends TypeAdapter<RGBA> {
     public int a;
 
     public RGBA(long argb) {
-        argb = Mth.clamp(argb, 0, 0xFFFFFFFFL);
+        argb = Math.clamp(argb, 0, 0xFFFFFFFFL);
         this.a = (int) (argb >> 24);
         this.r = (int) (argb >> 16 & 255);
         this.g = (int) (argb >> 8 & 255);

@@ -47,7 +47,7 @@ public class ChestShulkerOpenPacket {
                             message.pos, ChestOpennessStorage.class, () -> new ChestOpennessStorage(tileEnt));
                     if (storage.takeControl(player.getUUID(), ChestOpennessStorage.AnimationState.ANIMATED)) {
                         if (message.startingOpenness >= 0f) {
-                            storage.setOpenness(Mth.clamp(message.startingOpenness, 0f, 1f));
+                            storage.setOpenness(Math.clamp(message.startingOpenness, 0f, 1f));
                         }
                         storage.startAnimating(player, message.isOpen ? ChestOpennessStorage.LidTarget.OPEN : ChestOpennessStorage.LidTarget.CLOSED);
                     }

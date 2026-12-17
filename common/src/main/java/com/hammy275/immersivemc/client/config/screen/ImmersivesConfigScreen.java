@@ -84,8 +84,8 @@ public class ImmersivesConfigScreen extends OptionsSubScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         graphics.centeredText(this.font, Component.translatable("screen.immersivemc.immersives_config.subtitle"),
                 this.width / 2, this.font.lineHeight + 13, 0xFFFFFF);

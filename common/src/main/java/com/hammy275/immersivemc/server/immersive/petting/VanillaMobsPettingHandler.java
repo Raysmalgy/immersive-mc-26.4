@@ -4,6 +4,7 @@ import com.hammy275.immersivemc.api.common.immersive.petting.PettingHandler;
 import com.hammy275.immersivemc.mixin.CatInvoker;
 import com.hammy275.immersivemc.mixin.WolfInvoker;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -32,9 +33,9 @@ public class VanillaMobsPettingHandler<P extends Animal> implements PettingHandl
         if (ThreadLocalRandom.current().nextInt(5) == 0) {
             SoundEvent sound = null;
             if (petEntity instanceof Wolf wolf) {
-                sound = ((WolfInvoker) wolf).immersiveMC$getSoundSet().pantSound().value();
+                sound = ((WolfInvoker) wolf).immersiveMC$getSoundSet().pantSound().map(Holder::value).orElse(null);
             } else if (petEntity instanceof Cat cat) {
-                sound = ((CatInvoker) cat).immersiveMC$getSoundSet().purreowSound().value();
+                sound = ((CatInvoker) cat).immersiveMC$getSoundSet().purreowSound().map(Holder::value).orElse(null);
             } else if (petEntity instanceof Horse) {
                 sound = petEntity.isBaby() ? SoundEvents.HORSE_AMBIENT_BABY : SoundEvents.HORSE_AMBIENT;
             } else if (petEntity instanceof Donkey) {

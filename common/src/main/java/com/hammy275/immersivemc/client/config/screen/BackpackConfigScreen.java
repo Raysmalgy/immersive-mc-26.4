@@ -102,8 +102,8 @@ public class BackpackConfigScreen extends OptionsSubScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         GuiRenderState guiRenderState = ((GuiGraphicsExtractorAccessor) graphics).immersiveMC$getGuiRenderState();
         ScreenRectangle peek = Platform.CLIENT.peekScissorStack(graphics);
         guiRenderState.addPicturesInPictureState(new CustomGuiRendererState(

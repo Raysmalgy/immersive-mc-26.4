@@ -103,7 +103,7 @@ public class ChestLidInteractModule implements HeldInteractModule {
         double handDistToEnd = progressCoordinate.distanceTo(end);
         double progress = (startToEndDist - handDistToEnd) / startToEndDist;
 
-        info.setForcedOpenness(Mth.clamp((float) progress, 0f, 1f));
+        info.setForcedOpenness(Math.clamp((float) progress, 0f, 1f));
         info.syncOpennessToServerIfDirty();
 
         return true;

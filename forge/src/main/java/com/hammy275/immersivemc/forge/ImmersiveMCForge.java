@@ -6,11 +6,12 @@ import com.hammy275.immersivemc.common.network.NetworkPacket;
 import com.hammy275.immersivemc.common.util.Util;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.IExtensionPoint;
-import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.SimpleChannel;
+
 
 @Mod(ImmersiveMC.MOD_ID)
 public class ImmersiveMCForge {
@@ -24,16 +25,16 @@ public class ImmersiveMCForge {
             })
             .build();
 
-    public ImmersiveMCForge() {
+    public ImmersiveMCForge(FMLJavaModLoadingContext context) {
         Platform.COMMON = new PlatformCommonImpl();
         if (Platform.COMMON.isClient()) {
             Platform.CLIENT = new PlatformClientImpl();
         }
-        ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
+        context.registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (a, b) -> true));
         ImmersiveMC.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientSetup.doClientSetup();
+            ClientSetup.doClientSetup(context);
         }
     }
 

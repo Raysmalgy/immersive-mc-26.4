@@ -150,9 +150,9 @@ public class ChestOpennessStorage implements SelfHandlingNetworkStorage {
 
                 if (animationState == AnimationState.ANIMATED) {
                     if (lidTarget == LidTarget.OPEN) {
-                        openness = Mth.clamp(Math.max(openness, 0f) + 0.1f, 0, 1);
+                        openness = Math.clamp(Math.max(openness, 0f) + 0.1f, 0, 1);
                     } else {
-                        openness = Mth.clamp(openness - 0.1f, 0, 1);
+                        openness = Math.clamp(openness - 0.1f, 0, 1);
                         if (openness == 0) {
                             openness = -1f; // Give vanilla control back when the chest is closed again
                         }
@@ -284,7 +284,7 @@ public class ChestOpennessStorage implements SelfHandlingNetworkStorage {
     public void handleServer(ServerPlayer player) {
         ChestOpennessStorage actual = SharedNetworkStorages.instance().get(player.level(), this.pos, ChestOpennessStorage.class);
         if (actual != null && VRVerify.playerInVR(player) && actual.takeControl(player.getUUID(), AnimationState.PLAYER_CONTROLLED)) {
-            actual.openness = Mth.clamp(this.openness, 0f, 1f);
+            actual.openness = Math.clamp(this.openness, 0f, 1f);
             actual.animationState = this.animationState;
         }
     }

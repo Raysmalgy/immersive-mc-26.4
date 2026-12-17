@@ -392,7 +392,7 @@ public class ActiveConfig implements Cloneable {
      * Modifies the config to ensure all values are within valid ranges.
      */
     public void validateConfig() {
-        rangedGrabRange = Mth.clamp(rangedGrabRange, -1, 12);
+        rangedGrabRange = Math.clamp(rangedGrabRange, -1, 12);
     }
 
     @Override

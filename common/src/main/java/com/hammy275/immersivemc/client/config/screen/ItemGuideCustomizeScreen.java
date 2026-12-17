@@ -45,9 +45,11 @@ public class ItemGuideCustomizeScreen extends OptionsSubScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         ClientRenderSubscriber.setRenderColors();
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
+        int mouseX = (int) this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int mouseY = (int) this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
         renderPreview(graphics, ClientRenderSubscriber.itemGuideColor(), 0.25f, false, ConfigScreen.getClientConfigIfAdjusting().itemGuideSize);
         renderPreview(graphics, ClientRenderSubscriber.itemGuideSelectedColor(), 0.5f, false, ConfigScreen.getClientConfigIfAdjusting().itemGuideSelectedSize);
         // Render square for particle color by using our cube model lol
@@ -56,19 +58,19 @@ public class ItemGuideCustomizeScreen extends OptionsSubScreen {
         if (ScreenUtils.mouseInBox(mouseX, mouseY, this.width * 19 / 20 - 16,
                 this.height * 250 / 1000 - 16, this.width * 19 / 20 + 16, this.height * 250 / 1000 + 16)) {
             graphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("config.immersivemc.item_guide.desc").getVisualOrderText())),
-                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
 
         if (ScreenUtils.mouseInBox(mouseX, mouseY, this.width * 19 / 20 - 16,
                 this.height * 500 / 1000 - 16, this.width * 19 / 20 + 16, this.height * 500 / 1000 + 16)) {
             graphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("config.immersivemc.item_guide_selected.desc").getVisualOrderText())),
-                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
 
         if (ScreenUtils.mouseInBox(mouseX, mouseY, this.width * 19 / 20 - 16,
                 this.height * 750 / 1000 - 16, this.width * 19 / 20 + 16, this.height * 750 / 1000 + 16)) {
             graphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("config.immersivemc.ranged_grab_color.desc").getVisualOrderText())),
-                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
     }
 

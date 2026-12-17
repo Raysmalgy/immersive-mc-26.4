@@ -49,20 +49,20 @@ public final class ClientActiveConfig extends ActiveConfig {
     public void validateConfig() {
         super.validateConfig();
         // NOTE: RGBAs are validated during deserialization, so no need to cover that here. Only need to null check.
-        bagColor = Mth.clamp(bagColor, 0, 0xFFFFFF);
+        bagColor = Math.clamp(bagColor, 0, 0xFFFFFF);
         bagMode = firstEnumIfNull(bagMode, BackpackMode.class);
         placementGuideMode = firstEnumIfNull(placementGuideMode, PlacementGuideMode.class);
-        itemGuideSize = Mth.clamp(itemGuideSize, 0, 1);
-        itemGuideSelectedSize = Mth.clamp(itemGuideSelectedSize, 0, 1);
+        itemGuideSize = Math.clamp(itemGuideSize, 0, 1);
+        itemGuideSelectedSize = Math.clamp(itemGuideSelectedSize, 0, 1);
         reachBehindBagMode = firstEnumIfNull(reachBehindBagMode, ReachBehindBackpackMode.class);
-        textScale = Mth.clamp(textScale, 0.5f, 2f);
+        textScale = Math.clamp(textScale, 0.5f, 2f);
         itemGuidePreset = firstEnumIfNull(itemGuidePreset, ItemGuidePreset.class);
         itemGuidePrideFlag = firstEnumIfNull(itemGuidePrideFlag, ItemGuidePreset.PrideFlag.class);
         itemGuideCustomColorData = defaultIfNull(itemGuideCustomColorData, ItemGuideColorData.DEFAULT_CUSTOM);
-        multiColorPresetTransitionTimeMS = Mth.clamp(multiColorPresetTransitionTimeMS, 500, 60000);
-        colorPresetAlpha = Mth.clamp(colorPresetAlpha, 0, 0xFF);
-        colorPresetSelectedAlpha = Mth.clamp(colorPresetSelectedAlpha, 0, 0xFF);
-        colorPresetRangedGrabSize = Mth.clamp(colorPresetRangedGrabSize, 0, 0xFF);
+        multiColorPresetTransitionTimeMS = Math.clamp(multiColorPresetTransitionTimeMS, 500, 60000);
+        colorPresetAlpha = Math.clamp(colorPresetAlpha, 0, 0xFF);
+        colorPresetSelectedAlpha = Math.clamp(colorPresetSelectedAlpha, 0, 0xFF);
+        colorPresetRangedGrabSize = Math.clamp(colorPresetRangedGrabSize, 0, 0xFF);
     }
 
     @Override
